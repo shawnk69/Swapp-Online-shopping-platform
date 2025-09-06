@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Sign Up
+{% endblock title %}
+
+{% block main_content %}
+<div class="container">
+    <br>
+    <h2 class="text-center">Sign Up</h2>
+    <div class="text-center">
+        <form action="{% url 'signup' %}" method="post">
+            {% csrf_token %}
+            <input type="text" placeholder="Your Username"
+                style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                name="username">
+            <br> <br>
+            <input type="email" placeholder="Your Email"
+                style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                name="email">
+            <br> <br>
+
+            <input type="text" placeholder="Your First Name"
+                style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                name="first_name">
+            <br> <br>
+            <input type="text" placeholder="Your Last Name"
+                style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                name="last_name">
+            <br> <br>
+            <input type="password" placeholder="Choose  Password"
+                style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                name="password">
+            <br><br>
+            <p>Already Have An Account? Log In <a href="{% url 'login' %}">Here</a></p>
+            <br><br>
+
+            <button type="submit" class="btn btn-dark">Sign Up</button>
+
+            {% if messages %}
+            <br>
+            <br>
+
+            <div class="alert alert-danger text-center" role="alert">
+                {% for msg in messages %}
+                {{msg}}
+                <br>
+                {% endfor %}
+            </div>
+
+            {% endif %}
+        </form>
+
+
+    </div>
+</div>
+{% endblock main_content %}

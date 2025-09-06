@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home page
+{% endblock title %}
+
+{% block main_content %}
+<div class="container">
+    <h2>New Item</h2>
+
+    <form action="{% url 'add_new_item' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label><b>Category:</b></label>
+    <br>
+    <input type="text" class="" style="border: 1px solid #000;border-radius: 10px; width: 40%;  background-color: #efefef;" required name="category">
+    <br>
+    <label><b>Name:</b></label>
+    <br>
+    <input type="text" class="" style="border: 1px solid #000;border-radius: 10px; width: 40%;  background-color: #efefef;" required name="name">
+
+    <br>
+    <label><b>Description:</b></label>
+    <br>
+    <textarea name="description" id="" style="border: 1px solid #000;border-radius: 10px; width: 40%;  background-color: #efefef;" rows="5" required></textarea>
+
+    <br>
+    <label><b>Price:</b></label>
+    <br>
+    <input type="text" class="" style="border: 1px solid #000;border-radius: 10px; width: 40%;  background-color: #efefef;" required name="price">
+
+    <br>
+    <label><b>Image:</b></label>
+    <br>
+    <input type="file" class="" style="border: 1px solid #000;border-radius: 10px; width: 40%;" required name="image">
+
+    <br><br>
+    <button type="submit" class="btn custom-btn">Add</button>
+    </form>
+
+    {% if messages %}
+    <br>
+    <div class="alert alert-success" role="alert" style="width: 40%;">
+        {% for msg in messages %}
+        {{msg}}
+        <br>
+        {% endfor %}
+      </div>
+    {% endif %}
+</div>
+{% endblock main_content %}

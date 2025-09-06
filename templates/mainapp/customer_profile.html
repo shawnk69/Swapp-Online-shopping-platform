@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Admin Panel
+{% endblock title %}
+
+{% block main_content %}
+<style>
+     .user-profile {
+            /* background-color: #fff; */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .user-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+</style>
+<br>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="user-profile">
+                <img src="https://www.pngall.com/wp-content/uploads/5/Profile-Avatar-PNG-Picture.png" alt="User Image" class="user-image">
+                <h3>{{user.username}}</h3>
+                <p>Email: {{user.email}}</p>
+                <p>First Name: {{user.first_name}}</p>
+                <p>Last Name: {{user.last_name}}</p>
+                <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#exampleModal" type="button">Edit Profile</button>
+                <button class="btn custom-btn" data-bs-toggle="modal" data-bs-target="#exampleModal2" type="button">Change Passowrd</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Edit Profile</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" style="background-color: #efefef;">
+            <form action="{% url 'update_user' %}" method="post">
+                {% csrf_token %}
+                <label>Username</label> <br>
+                <input type="text" placeholder="Your Username"
+                    style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                    name="username" value="{{user.username}}">
+                <br> <br>
+                <label>Email</label> <br>
+                <input type="email" placeholder="Your Email"
+                    style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                    name="email" value="{{user.email}}">
+                <br> <br>
+                
+                <label>First Name</label> <br>
+                <input type="text" placeholder="Your First Name"
+                    style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                    name="first_name" value="{{user.first_name}}">
+                <br> <br>
+
+                <label>Last Name</label> <br>
+                <input type="text" placeholder="Your Last Name"
+                    style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                    name="last_name" value="{{user.last_name}}">
+                <br> <br>
+    
+                <button type="submit" class="btn btn-dark">Update</button>
+    
+             
+            </form>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Change Passowrd</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" style="background-color: #efefef;">
+            <form action="{% url 'change_password' %}" method="post">
+                {% csrf_token %}
+                <label>New Passowrd</label> <br>
+                <input type="password" placeholder="Your New Passowrd"
+                    style="border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                    name="password" value="{{user.username}}">
+                <br> <br>
+                <button type="submit" class="btn btn-dark">Change Password</button>
+            </form>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+{% endblock main_content %}

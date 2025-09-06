@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Chats
+
+{% endblock title %}
+
+{% block main_content %}
+<div class="container">
+    <h2><b>Inbox</b></h2>
+
+
+    {% if chat_heads %}
+    {% for chat in chat_heads %}
+    <a href="{% url 'chat' chat.product.pk chat.user.pk %}" style="text-decoration: none;">
+        <div class="card" style="border-radius: 10px; background-color: #e6e6e6; border: none;">
+            <div class="row">
+                &emsp;
+                <div class="col-1">
+                    <img src="{{chat.product.image.url}}" height="100px" width="100px" alt="" class="mt-2 ml-3 mb-2">
+                </div>
+                <div class="col-7">
+                    <br>
+    
+                    <h5 class="mt-2 mb-2"><b>{{chat.user.first_name}} {{chat.user.last_name}}</b> | <span
+                            style="display: inline; margin-left: 5px;">{{chat.timestamp}}</span></h5>
+                    <h5>
+                        {{chat.product.name}}
+                    </h5>
+                </div>
+            </div>
+        </div>
+    </a>
+    <br>
+
+{% endfor %}
+{% else %}
+<div class="card" style="border-radius: 10px; background-color: #e6e6e6;">
+    <p class="text-center">
+        <br>
+        No Messages Yet!
+        <br><br>
+    </p>
+</div>
+{% endif %}
+</div>
+{% endblock main_content %}

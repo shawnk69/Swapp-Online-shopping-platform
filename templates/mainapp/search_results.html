@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+Search Results
+{% endblock title %}
+
+{% block main_content %}
+
+    <div class="container">
+        <div class="card" style="background: url({% static 'cover1.png' %}); border-radius: 20px; border: 2px solid #121212; background-size: cover; ">
+            <div class="card-body">
+                <br>
+                <h1 class="text-center" style="font-family: 'Chewy', cursive;">Connecting our community through shopping</h1>
+                <br>
+                <form action="{% url 'search_products' %}" method="post">
+                    {% csrf_token %}
+                    <div class="container-fluid d-flex pt-1 pb-1" style="background-color: #fff; border: 1px solid #121212;border-radius: 30px; width: 40%;justify-content: space-between; gap: 10px">
+                        <input type="text" class="" name="search_text" value="{{query}}" required style="flex: 1; border: none; outline: none" placeholder="What are you looking for?">
+                        <button type="submit" class="m-0"  style="margin-left: 10px; border: 2px solid #75acaf; outline: none;  border-radius: 50%; padding: 5px; background-color: #ddffff; margin-left: auto;"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                          </svg></button>
+                        
+                    </div>
+                </form>
+                <br>
+                <br>
+            </div>
+        </div>
+    </div>
+    <br>
+
+    <div class="container">
+        <b class="mb-1">Search Result</b>
+        <div class="row">
+            {% for product in product_set %}
+            <div class="col-md-2">
+
+                <div class="card" style="border-radius: 20px; border: 2px solid #121212;">
+                    <div  style="height:200px; overflow: hidden;">
+                        <img src="{{product.image.url}}" class="card-img-top" alt="...">
+                    </div>
+                    <hr>
+                    <div class="card-body">
+                      <p class="card-title text-center">
+                        <b><a href="{% url 'view_product' product.pk %}" style="color: black; text-decoration: none;">{{product.name}}</a></b>
+                      </p>
+                    </div>
+                  </div>
+            </div>
+            {% endfor %}
+            
+           
+            
+        </div>
+    </div>
+    
+    {% endblock main_content %}

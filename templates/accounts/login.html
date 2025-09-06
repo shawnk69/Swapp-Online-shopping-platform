@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Log In
+{% endblock title %}
+
+{% block main_content %}
+<div class="container">
+    <br>
+    <h2 class="text-center">Log In</h2>
+    <div class="text-center">
+        <form action="{% url 'login' %}" method="post">
+            {% csrf_token %}
+            <input type="text" placeholder="Your Username"
+                style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                name="username">
+            <br> <br>
+            <input type="password" placeholder="Your Password"
+                style="width: 60%; border: 1px solid #000;border-radius: 10px;  background-color: #efefef;" required
+                name="password">
+            <br><br>
+            <p>Don't Have An Account? Sign Up <a href="{% url 'signup' %}">Here</a></p>
+            <br><br>
+
+            <button type="submit" class="btn btn-dark">Log In</button>
+
+            {% if messages %}
+            <br>
+            <br>
+
+            <div class="alert alert-danger text-center" role="alert">
+                {% for msg in messages %}
+                {{msg}}
+                <br>
+                {% endfor %}
+            </div>
+
+            {% endif %}
+        </form>
+
+
+    </div>
+</div>
+{% endblock main_content %}

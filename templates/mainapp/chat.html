@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Chat | {{ product.name }}
+{% endblock title %}
+
+{% block main_content %}
+<div class="container">
+    <div class="card" style="border-radius: 10px; border: 1px solid #121212;">
+        <div class="card-header">
+            <img src="{{ product.image.url }}" height="60px" width="60px" alt="">
+            <b> {{ product.name }}</b>
+        </div>
+        <div class="card-body" style="max-height: 600px; overflow-y: auto;">
+            {% for chat in chats %}
+            <div class="alert alert-secondary" role="alert">
+                {% if chat.user.is_superuser %}
+                <b>Seller | On {{ chat.timestamp }} </b>
+                {% else %}
+                <b>{{ chat.user.first_name }} {{ chat.user.last_name }} | On {{ chat.timestamp }} </b>
+                {% endif %}
+                <hr>
+                {{ chat.message }}
+            </div>
+            <br>
+            {% endfor %}
+        </div>
+        <div class="card-footer">
+            <form id="reply-form">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input required type="text" id="reply-message" name="reply-message"  placeholder="Type your reply..." style="width: 95%;border: 1px solid #000;border-radius: 10px;  background-color: #efefef;">
+                    <div class="input-group-append">
+                        &emsp; 
+                        <button type="submit" class="btn btn-dark ml-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
+                                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
+                              </svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+    // Add JavaScript for handling reply form submission
+    $(document).ready(function () {
+        var chatBox = $('.card-body');
+        chatBox.scrollTop(chatBox[0].scrollHeight);
+
+    $('#reply-form').submit(function (e) {
+        e.preventDefault();
+
+        var replyMessage = $('#reply-message').val();
+        var product_id = {{ product.id }}; // Pass product ID from the backend
+
+        $.ajax({
+            type: 'POST',
+            url: `{% url 'send_message_new' product.pk %}`,
+            data: {
+        csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),
+        message: replyMessage
+    },
+            dataType: 'json',
+            success: function (response) {
+                if (response.status === 'success') {
+                    // Append the new reply to the chat box
+                    $('.card-body').append(`
+                        <div class="alert alert-secondary" role="alert">
+                            <b>${response.user_display} | On ${response.timestamp}</b>
+                            <hr>
+                            ${replyMessage}
+                        </div>
+                        <br>
+                    `);
+                    $('#reply-message').val('');
+                    // Scroll to the bottom of the chat box after adding a new message
+                    var chatBox = $('.card-body');
+                    chatBox.scrollTop(chatBox[0].scrollHeight);
+                } else {
+                    alert('Failed to send reply.');
+                }
+            },
+            error: function () {
+                alert('An error occurred.');
+            }
+        });
+    });
+});
+</script>
+
+{% endblock main_content %}
